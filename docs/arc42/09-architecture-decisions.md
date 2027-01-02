@@ -15,9 +15,11 @@
 | [0008](adr/0008-remove-dead-settings-controls.md) | Remove settings controls that never affected a rip | accepted (retro) | 2027-01-01 |
 | [0009](adr/0009-rename-to-spindle.md) | Rename AutoRip2MKV to Spindle, with identity migration | accepted (retro) | 2027-01-01 |
 | [0010](adr/0010-classify-discs-by-content.md) | Classify discs by their contents, not their labels | accepted (retro) | 2027-01-01 |
+| [0011](adr/0011-recognize-feature-length-tv-seasons.md) | Recognize feature-length TV seasons; name unnamed seasons from episode durations | accepted (retro) | 2027-01-01 |
 
-The retrospective seed set is complete; new decisions land here as they're
-made.
+The retrospective seed set is complete; 0011 records the classification
+improvements that were merged before this log existed. New decisions land
+here as they're made.
 
 ## Adding a decision
 

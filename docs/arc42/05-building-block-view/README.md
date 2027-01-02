@@ -26,7 +26,7 @@ flowchart TD
 
 | # | Building block | Key types/files | Responsibility |
 |---|---|---|---|
-| 1 | Main window & settings UI | `MainViewController*`, `DetailedSettingsWindowController*` | Rip presentation, discs list, review UI, settings tabs |
+| 1 | Main window & settings UI | `MainViewController*`, `DetailedSettingsWindowController*`, `AppDelegate` (menu bar, activation) | Rip presentation, discs list, review UI, settings tabs |
 | 2 | Disc intake | `DriveDetector`, `DiscClassifier`, `HomeVideoDetector`, `HomeMadeDiscCheck` | Detect mounts; decide what the disc *is* (`DiscKind`); catch home videos |
 | 3 | Queue | `ConversionQueue` (+ ejection/ripper delegates), `PendingRoutingQueue`, `RoutingReviewWindowController` | Two-phase jobs: concurrent reads, serial encodes; pending routing decisions |
 | 4 | Ripper core | `MediaRipper` + `MediaRipper+*.swift` | Per-format import: DVD, Blu-ray/UHD, HD DVD, audio CD, photo/data discs; FFmpeg encode args |

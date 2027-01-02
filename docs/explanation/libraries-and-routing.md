@@ -12,9 +12,13 @@ season. With **Sort rips into Movies / TV Shows folders by content** on
 lengths and moved into the matching library root:
 
 - one long feature → **movie**, moved to the Movies folder;
-- several titles of similar length → **TV season**, with each episode named
-  and filed in the TV Shows folder (see [TV series](../reference/tv-series.md));
-- unclear → waits under **Review Rips**.
+- several titles of similar length — or a "play all" join whose parts are
+  episode-shaped, even feature-length ones — → **TV season**, with each
+  episode named and filed in the TV Shows folder (see
+  [TV series](../reference/tv-series.md)). Filing as TV requires the label to
+  name a real series, so a movie can't be misfiled by duration analysis;
+- unclear → waits under **Review Rips**, pre-set to the app's guess (TV when
+  the disc looks like a feature-length season).
 
 ## Ripping never waits on you
 

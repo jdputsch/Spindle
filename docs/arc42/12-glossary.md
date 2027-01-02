@@ -17,6 +17,7 @@ populate. First place to look when a term in the docs or code is unfamiliar.)*
 | **IFO** | DVD information file (navigation, title/cell layout) parsed by `DVDStructureParser` |
 | **makemkvcon robot mode** | MakeMKV's `-r` output protocol: `PRGV` (progress), `MSG` (messages), `DRV` (drives), `TINFO` (title info) lines |
 | **PendingEncode** | One queued encode produced by phase 1, consumed by phase 2 |
+| **play all** | The disc's title that joins all episodes into one program; skipped when ripping, and the source of the episodes (by its parts) when a disc has no titles in the episode band |
 | **PhotoIndex** | Content-hash index of imported photos (`photo-index.json`) for dedup |
 | **rip history** | `RipHistoryStore`'s disc-identity-keyed registry deciding "already ripped"; legacy per-folder `rip_complete.json` markers still honored |
 | **Rips Folder** | Where films/TV rip before routing (Settings → Output & Routing) |

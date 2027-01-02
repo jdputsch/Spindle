@@ -27,7 +27,9 @@ documentation.
 
 "Populated" = written, deliberately lean (adequacy over completeness); §09 is
 the live index that grows with every ADR. The retrospective seed set
-(ADR-0003…0010) is complete; new decisions land as they're made.
+(ADR-0003…0010) is complete, and ADR-0011 records the classification
+improvements merged before the log existed; new decisions land as they're
+made.
 
 ## Deviations from the template
 

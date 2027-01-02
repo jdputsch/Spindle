@@ -5,6 +5,9 @@ Settings window) is in the [Settings Guide](settings.md).
 
 ## Window controls
 
+- **Menu bar**: a normal app menu plus an Edit menu (Undo/Redo, Cut/Copy/
+  Paste, Select All), so typing and pasting into text fields — search boxes,
+  the TMDB API key field — behaves as expected.
 - **Source**: the drive dropdown lists optical drives (**Refresh** rescans);
   **Browse** picks a disc folder or image instead.
 - **Discs list**: every disc in a drive and every rip this session: the
