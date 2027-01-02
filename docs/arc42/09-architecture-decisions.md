@@ -11,16 +11,13 @@
 | [0004](adr/0004-stage-locally-move-atomically.md) | Stage all encoding locally; move finished files atomically | accepted (retro) | 2027-01-01 |
 | [0005](adr/0005-libdvdcss-for-dvd.md) | Decrypt DVDs in-process with libdvdcss | accepted (retro) | 2027-01-01 |
 | [0006](adr/0006-makemkv-blu-ray-backend.md) | Drive Blu-ray ripping through MakeMKV; keep libaacs as fallback | accepted (retro) | 2027-01-01 |
+| [0007](adr/0007-programmatic-appkit.md) | Programmatic AppKit — no SwiftUI, no storyboards | accepted (retro) | 2027-01-01 |
+| [0008](adr/0008-remove-dead-settings-controls.md) | Remove settings controls that never affected a rip | accepted (retro) | 2027-01-01 |
+| [0009](adr/0009-rename-to-spindle.md) | Rename AutoRip2MKV to Spindle, with identity migration | accepted (retro) | 2027-01-01 |
+| [0010](adr/0010-classify-discs-by-content.md) | Classify discs by their contents, not their labels | accepted (retro) | 2027-01-01 |
 
-## Planned retrospective records
-
-Still to be reconstructed (tier 3), from `CLAUDE.md`, the settings audit and
-the changelog:
-
-- Programmatic AppKit, no SwiftUI
-- Remove dead settings controls
-- Rename AutoRip2MKV → Spindle (+ bundle-ID/data migration)
-- Content-based disc classification
+The retrospective seed set is complete; new decisions land here as they're
+made.
 
 ## Adding a decision
 

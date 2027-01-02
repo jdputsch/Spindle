@@ -26,9 +26,8 @@ documentation.
 | 12 | [Glossary](12-glossary.md) | populated |
 
 "Populated" = written, deliberately lean (adequacy over completeness); §09 is
-the live index that grows with every ADR. Tier-3 retrospective ADRs
-(AppKit, settings cleanup, the rename, classification) are still planned —
-see §09.
+the live index that grows with every ADR. The retrospective seed set
+(ADR-0003…0010) is complete; new decisions land as they're made.
 
 ## Deviations from the template
 

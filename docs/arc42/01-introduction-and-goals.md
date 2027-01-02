@@ -37,7 +37,8 @@ Apple Photos is on the [roadmap](../roadmap.md).
 Five decisions shape everything; four are recorded as retrospective ADRs
 (see the [decision index](09-architecture-decisions.md)):
 
-1. **Programmatic AppKit, no SwiftUI, no storyboards.** *(ADR pending, tier 3.)*
+1. **Programmatic AppKit, no SwiftUI, no storyboards.**
+   ([ADR-0007](adr/0007-programmatic-appkit.md))
 2. **Open-source decryption for DVD** ([ADR-0005](adr/0005-libdvdcss-for-dvd.md));
    **MakeMKV as the Blu-ray backend** with the libaacs path as fallback
    ([ADR-0006](adr/0006-makemkv-blu-ray-backend.md)).
@@ -48,4 +49,5 @@ Five decisions shape everything; four are recorded as retrospective ADRs
    serial background encodes, phase 2 overlapping the next disc's phase 1
    ([ADR-0003](adr/0003-serialize-drives-two-phase-queue.md)).
 5. **Content-based classification** decides what a disc *is*; **library-aware
-   filing** decides where its content *goes*. *(ADR pending, tier 3.)*
+   filing** decides where its content *goes*
+   ([ADR-0010](adr/0010-classify-discs-by-content.md)).
