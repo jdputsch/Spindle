@@ -8,9 +8,11 @@
   is stale and unused; `swift build` / `deploy.sh` are the build paths.
 - **Programmatic AppKit** — no SwiftUI, no storyboards (inherited upstream
   decision; to be recorded as a retrospective ADR).
-- **libdvdcss and libaacs are build-time dependencies**, resolved from
-  Homebrew prefixes (`/opt/homebrew/opt`, `/usr/local/opt`) and linked via
-  `unsafeFlags` in `Package.swift`. They are not bundled into the app.
+- **libdvdcss and libaacs are linked at build time** from Homebrew prefixes
+  (`/opt/homebrew/opt`, `/usr/local/opt`) via `unsafeFlags` in
+  `Package.swift`; release builds bundle the dylibs into
+  `Spindle.app/Contents/Frameworks` (install names rewritten) so releases run
+  without Homebrew.
 - **FFmpeg is resolved at runtime** (bundled → app support → Homebrew →
   `$PATH` → evermeet.cx download); releases ship without it. See
   [§07 Deployment](07-deployment-view.md).

@@ -1,11 +1,30 @@
 # 05 · Building Block View
 
 *(arc42 §5 — structure of the source code. Level 1 below; deep dives are the
-three whiteboxes. A level-1 Mermaid diagram lands with full population.)*
+three whiteboxes.)*
 
 ## Level 1
 
-| # | Building block | Key files | Responsibility |
+```mermaid
+flowchart TD
+    DD[DriveDetector] --> DC["DiscClassifier · HomeVideoDetector · HomeMadeDiscCheck"]
+    DC --> CQ[ConversionQueue]
+    MVC["MainViewController (+ extensions)<br/>Settings windows"] --> CQ
+    CQ --> MR["MediaRipper (+ per-format extensions)"]
+    MR --> SP2["Structure parsers<br/>IFO · BDMV/MPLS · HVDVD_TS · CD TOC"]
+    MR --> DEC["DVDDecryptor · BluRayDecryptor"]
+    MR --> MKV["MakeMKVBackend · MakeMKVInstaller"]
+    MR --> FF[FFmpeg encodes]
+    MR --> CR["ContentRouter · ContentTypeClassifier"]
+    CR --> FIL["Library filers<br/>TVLibraryFiler · HomeVideoFiler · photo filing"]
+    CR --> PRQ["PendingRoutingQueue → RoutingReviewWindowController"]
+    PRQ --> MVC
+    MR --> MP["MetadataProviders · DiscTitleQuery"]
+    CQ --> SM["SettingsManager · RipHistoryStore · DiscIdentity · AppIdentity"]
+    MVC -.-> SM
+```
+
+| # | Building block | Key types/files | Responsibility |
 |---|---|---|---|
 | 1 | Main window & settings UI | `MainViewController*`, `DetailedSettingsWindowController*` | Rip presentation, discs list, review UI, settings tabs |
 | 2 | Disc intake | `DriveDetector`, `DiscClassifier`, `HomeVideoDetector`, `HomeMadeDiscCheck` | Detect mounts; decide what the disc *is* (`DiscKind`); catch home videos |
@@ -21,8 +40,10 @@ three whiteboxes. A level-1 Mermaid diagram lands with full population.)*
 ## Whiteboxes
 
 - [whitebox-rip-pipeline.md](whitebox-rip-pipeline.md) — the `MediaRipper`
-  family: per-format flows, staging layout, encode lifecycle *(stub)*.
-- [whitebox-decryption.md](whitebox-decryption.md) — the decryption blocks
-  (from the historical integration guide; to be restructured).
+  family: dispatch, per-format flows, staging layout, after the encodes.
+- [whitebox-decryption.md](whitebox-decryption.md) — `DVDDecryptor`
+  (libdvdcss) and `BluRayDecryptor` (libaacs fallback): interfaces, build and
+  packaging, the AACS key database, legal.
 - [whitebox-queue-and-drive-arbitration.md](whitebox-queue-and-drive-arbitration.md) —
-  the queue, the `DiscReads` lock and two-drive behavior *(stub)*.
+  `ConversionQueue`, the `DiscReads` arbiter, the completion bridge, the
+  supersede/rename flow and UI coupling.

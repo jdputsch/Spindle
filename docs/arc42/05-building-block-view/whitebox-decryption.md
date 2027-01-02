@@ -1,163 +1,74 @@
 # Whitebox: Decryption
 
-*(arc42 §5 whitebox — the `DVDDecryptor` / `BluRayDecryptor` building blocks.
-The body below is the historical integration guide, kept as this whitebox's
-source material; it will be restructured as the section is populated. The
-pre-rename app name in the text is historical.)*
+*(arc42 §5 whitebox — the `DVDDecryptor` and `BluRayDecryptor` building
+blocks. Decisions: [ADR-0005](../adr/0005-libdvdcss-for-dvd.md) (libdvdcss
+for DVD), [ADR-0006](../adr/0006-makemkv-blu-ray-backend.md) (MakeMKV
+primary for Blu-ray, libaacs fallback).)*
 
-AutoRip2MKV-Mac uses open-source decryption libraries to handle CSS (DVD) and AACS (Blu-ray) protection.
+Two blocks, two different jobs:
 
-## Libraries Used
+| Block | Library | Role |
+|---|---|---|
+| `DVDDecryptor` | libdvdcss (GPL-2.0, VideoLAN) | **primary** DVD path: CSS decryption of raw device reads |
+| `BluRayDecryptor` | libaacs (LGPL-2.1, VideoLAN) | **fallback** Blu-ray path only; needs the user's key database |
 
-### libdvdcss (DVD Decryption)
-- **Purpose**: Content Scramble System (CSS) decryption for DVDs
-- **License**: GPL-2.0
-- **Source**: https://www.videolan.org/developers/libdvdcss.html
-- **Installation**: `brew install libdvdcss`
+## DVDDecryptor (libdvdcss)
 
-### libaacs (Blu-ray Decryption)
-- **Purpose**: Advanced Access Content System (AACS) decryption for Blu-rays
-- **License**: LGPL-2.1
-- **Source**: https://www.videolan.org/developers/libaacs.html
-- **Installation**: `brew install libaacs`
+Interface used by `MediaRipper+DVD`:
 
-## Why Open-Source Libraries?
+| Method | Behavior |
+|---|---|
+| `initializeDevice()` | `dvdcss_open` on the raw block device (`/dev/rdiskN`) — not the mounted volume |
+| `getTitleKey(titleNumber:startSector:)` | seek with `DVDCSS_SEEK_KEY` so libdvdcss negotiates the title key |
+| `readAndDecryptSectors(startSector:sectorCount:)` | seek (`DVDCSS_SEEK_MPEG`) then read with `DVDCSS_READ_DECRYPT`, 2048-byte sectors (`DVDCSS_BLOCK_SIZE`, shared with the reader). On failure: re-seek with `DVDCSS_SEEK_KEY` and retry once — title keys change between VOB files on some discs |
+| `closeDevice()` | releases the raw device; `deinit` calls it too |
 
-Instead of implementing CSS/AACS decryption from scratch, we use battle-tested open-source libraries:
+The C API is declared with `@_silgen_name` (`dvdcss_open`/`dvdcss_close`/
+`dvdcss_seek`/`dvdcss_read`). Errors surface as `DVDError` (`LocalizedError`),
+including `.notVideoData(sector:)` — the reader refuses to stage gigabytes of
+disc metadata when the first sector isn't video.
 
-1. **Legal Compliance**: These libraries are widely used and legally distributed
-2. **Reliability**: Maintained by VideoLAN (VLC) team with years of development
-3. **No Third-Party Apps**: Direct library integration means no need for MakeMKV or other tools
-4. **Performance**: Optimized C implementations for fast decryption
+Holding the raw device open is why two invariants exist: exactly one process
+per drive (INV-1), and `closeDevice()` before the eject request or the eject
+fails as busy (INV-4).
 
-## Building from Source
+## BluRayDecryptor (libaacs)
 
-### Prerequisites
+`aacs_open` (with the key-file path) and `aacs_decrypt_unit` (6144-byte
+units), also via `@_silgen_name`. Used only on the fallback path — when
+**Use MakeMKV for Blu-ray** is off, or MakeMKV isn't installed — and it
+requires a valid `~/.config/aacs/KEYDB.cfg`. For most users the primary
+Blu-ray path never touches this block; see ADR-0006 for why.
 
-Install the required libraries via Homebrew:
+## Build and packaging
 
-```bash
-brew install libdvdcss libaacs
-```
+- **Development builds** link Homebrew's `libdvdcss` / `libaacs`;
+  `Package.swift` searches `/opt/homebrew/opt` and `/usr/local/opt` and links
+  them via `unsafeFlags`. `brew install libdvdcss libaacs` is the documented
+  prerequisite.
+- **Release builds** bundle both dylibs into
+  `Spindle.app/Contents/Frameworks` and rewrite their install names with
+  `install_name_tool` (`@executable_path/../Frameworks/...`); each dylib is
+  signed, then the app, then the DMG is notarized (`.github/workflows/release.yml`).
+  Releases therefore run without Homebrew.
 
-### Build Configuration
+## AACS key database (fallback path only)
 
-Package.swift automatically detects the library locations:
-
-```swift
-// Detects libdvdcss and libaacs from Homebrew
-let libdvdcssPath = getLibraryPath(name: "libdvdcss")
-let libaacspath = getLibraryPath(name: "libaacs")
-```
-
-Standard Homebrew paths checked:
-- `/opt/homebrew/opt/` (Apple Silicon)
-- `/usr/local/opt/` (Intel)
-
-### Build the Project
-
-```bash
-swift build
-```
-
-The build system will:
-1. Locate libdvdcss and libaacs from Homebrew
-2. Link against the dynamic libraries
-3. Set up runtime library paths (rpath)
-
-## Distribution
-
-Release DMGs are built by the GitHub Actions workflow
-(`.github/workflows/release.yml`), which bundles the libraries into the app so
-it runs standalone without Homebrew. The workflow:
-
-1. Copies libdvdcss and libaacs dylibs into `AutoRip2MKV.app/Contents/Frameworks`
-2. Rewrites install names to `@executable_path/../Frameworks/...` with `install_name_tool`
-3. Signs each dylib, then the app, and notarizes the DMG
-
-## Implementation Details
-
-### DVDDecryptor.swift
-
-Uses libdvdcss C API via Swift's `@_silgen_name`:
-
-```swift
-@_silgen_name("dvdcss_open")
-private func dvdcss_open(_ psz_target: UnsafePointer<CChar>?) -> OpaquePointer?
-
-@_silgen_name("dvdcss_read")
-private func dvdcss_read(_ dvdcss: OpaquePointer?, _ p_buffer: UnsafeMutableRawPointer?, _ i_blocks: Int32, _ i_flags: Int32) -> Int32
-```
-
-### BluRayDecryptor.swift
-
-Uses libaacs C API for AACS decryption:
-
-```swift
-@_silgen_name("aacs_open")
-private func aacs_open(_ path: UnsafePointer<CChar>?, _ keyfile_path: UnsafePointer<CChar>?) -> OpaquePointer?
-
-@_silgen_name("aacs_decrypt_unit")
-private func aacs_decrypt_unit(_ aacs: OpaquePointer?, _ buf: UnsafeMutablePointer<UInt8>?) -> Int32
-```
-
-## AACS Key Database
-
-For AACS decryption to work, users need an AACS key database file:
-
-```bash
-# Keys are typically stored at:
-~/.config/aacs/KEYDB.cfg
-```
-
-Key database files can be obtained from:
-- https://github.com/mjohnson9/ aacs-keys (community-maintained)
-- Generated from owned Blu-ray discs
-
-## Legal Considerations
-
-- **libdvdcss**: Used for decrypting legally owned DVDs
-- **libaacs**: Requires valid AACS keys from owned Blu-ray discs
-- **Fair Use**: Intended for personal backup of owned media only
-
-Users are responsible for complying with local laws regarding copy protection circumvention.
+`~/.config/aacs/KEYDB.cfg` — community-maintained lists exist; keys can also
+be generated from discs you own. Without it the fallback path cannot open a
+protected disc.
 
 ## Troubleshooting
 
-### Library Not Found
+| Symptom | Fix |
+|---|---|
+| `could not find library 'dvdcss'` at build time | `brew install libdvdcss libaacs` |
+| `dyld: Library not loaded: @rpath/libdvdcss.2.dylib` at run time | use a release build (dylibs bundled); for local dev, Homebrew provides them |
+| "Blu-ray device not found or libaacs failed to open device" | fallback path in use: install MakeMKV (primary path), or provide a valid `KEYDB.cfg` |
 
-```
-error: could not find library 'dvdcss'
-```
+## Legal
 
-**Solution**: Install libraries via Homebrew:
-```bash
-brew install libdvdcss libaacs
-```
-
-### AACS Decryption Fails
-
-```
-Blu-ray device not found or libaacs failed to open device
-```
-
-**Solutions**:
-1. Ensure `~/.config/aacs/KEYDB.cfg` exists with valid keys
-2. Check disc is actually AACS-protected
-3. Try updating AACS key database
-
-### Runtime Library Error
-
-```
-dyld: Library not loaded: @rpath/libdvdcss.2.dylib
-```
-
-**Solution**: Distribute via the release workflow (`.github/workflows/release.yml`),
-which bundles the dylibs into the app. For local development, `brew install
-libdvdcss libaacs` provides them at their Homebrew paths.
-
-## References
-
-- [libdvdcss Documentation](https://www.videolan.org/developers/libdvdcss.html)
-- [libaacs Documentation](https://www.videolan.org/developers/libaacs.html)
-- [VideoLAN Legal FAQ](https://www.videolan.org/legal.html)
+Both libraries come from VideoLAN. The app ships the *mechanism* only — no
+AACS keys — and the README's legal notice puts copy-protection compliance on
+the user, jurisdiction by jurisdiction. See
+[VideoLAN's legal FAQ](https://www.videolan.org/legal.html).

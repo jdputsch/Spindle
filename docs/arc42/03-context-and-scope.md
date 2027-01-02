@@ -28,5 +28,31 @@ Burning discs; transcoding arbitrary files; managing media servers
 
 ## Context diagram
 
-*Pending — a Mermaid context diagram lands with the section's full
-population.*
+```mermaid
+flowchart LR
+    User([User]) -->|inserts discs| Drives
+
+    subgraph Mac["User's Mac"]
+        SP[Spindle.app]
+        Drives[Optical drives · disc images]
+        MKV[MakeMKV.app]
+        FF[FFmpeg]
+        Libs["Media libraries<br/>Movies · TV · Music · Photos · Home Videos · Imported Discs"]
+        Photos[Apple Photos]
+    end
+
+    subgraph Internet
+        MB[MusicBrainz + Cover Art Archive]
+        OMDb[OMDb / TMDB]
+        EM[evermeet.cx]
+    end
+
+    Drives -->|mount/unmount events| SP
+    SP -->|makemkvcon -r| MKV
+    SP -->|runs encodes| FF
+    SP -->|files finished rips| Libs
+    SP -->|add-only import| Photos
+    SP -->|disc ID + covers| MB
+    SP -->|film and series lookups| OMDb
+    SP -->|downloads FFmpeg once| EM
+```

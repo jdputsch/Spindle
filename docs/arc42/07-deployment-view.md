@@ -14,6 +14,19 @@ Development deploys use `deploy.sh` (release build into `~/Applications`,
 signed with the local Developer ID identity so TCC removable-volume grants
 survive rebuilds).
 
+```mermaid
+flowchart LR
+    subgraph APP["Spindle.app (DMG · signed · notarized)"]
+        BIN[arm64 binary]
+        FW["Contents/Frameworks:<br/>libdvdcss.2.dylib · libaacs.0.dylib"]
+    end
+    BIN --> MKV["/Applications/MakeMKV.app<br/>(user-installed)"]
+    BIN --> FF["FFmpeg: app-support copy →<br/>Homebrew → PATH → evermeet.cx"]
+    BIN --> AS["Application Support/Spindle:<br/>rip history · tv-series.json · photo-index.json"]
+    BIN --> CACHE["Caches/Spindle/encoding:<br/>staging (or a user-set folder)"]
+    BIN --> LIBS[Media libraries]
+```
+
 ## Entitlements & permissions
 
 `Spindle.entitlements` plus the TCC usage strings in `Info.plist`: removable
@@ -26,7 +39,7 @@ volumes (disc access), desktop/documents/downloads writes, photo library add
 |---|---|
 | **MakeMKV** | `/Applications/MakeMKV.app`, user-installed; `MakeMKVInstaller` can download the current build and replace an expired one; beta builds expire (~60-day cycle) |
 | **FFmpeg** | bundled → `~/Library/Application Support/Spindle/ffmpeg` → Homebrew → `$PATH` (native arm64 preferred) → downloaded from evermeet.cx on first launch |
-| **libdvdcss / libaacs** | build-time only (Homebrew-linked, §02); never shipped |
+| **libdvdcss / libaacs** | linked from Homebrew at build time; **release builds bundle the dylibs** into `Contents/Frameworks` (install names rewritten), so releases need no Homebrew |
 
 ## On-disk locations
 

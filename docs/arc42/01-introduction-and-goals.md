@@ -34,15 +34,18 @@ Apple Photos is on the [roadmap](../roadmap.md).
 
 ## Approach *(folded §4 Solution Strategy)*
 
-Five decisions shape everything; each gets a retrospective ADR with its
-rationale (see the [decision index](09-architecture-decisions.md)):
+Five decisions shape everything; four are recorded as retrospective ADRs
+(see the [decision index](09-architecture-decisions.md)):
 
-1. **Programmatic AppKit, no SwiftUI, no storyboards.**
-2. **Open-source decryption for DVD** (libdvdcss); **MakeMKV as the Blu-ray
-   backend** with the libaacs path as fallback.
+1. **Programmatic AppKit, no SwiftUI, no storyboards.** *(ADR pending, tier 3.)*
+2. **Open-source decryption for DVD** ([ADR-0005](adr/0005-libdvdcss-for-dvd.md));
+   **MakeMKV as the Blu-ray backend** with the libaacs path as fallback
+   ([ADR-0006](adr/0006-makemkv-blu-ray-backend.md)).
 3. **Encode to local staging, then move atomically** — never a partial file
-   in an iCloud/NAS-synced destination.
+   in an iCloud/NAS-synced destination
+   ([ADR-0004](adr/0004-stage-locally-move-atomically.md)).
 4. **A two-phase queue**: concurrent disc reads (one process per drive),
-   serial background encodes, phase 2 overlapping the next disc's phase 1.
+   serial background encodes, phase 2 overlapping the next disc's phase 1
+   ([ADR-0003](adr/0003-serialize-drives-two-phase-queue.md)).
 5. **Content-based classification** decides what a disc *is*; **library-aware
-   filing** decides where its content *goes*.
+   filing** decides where its content *goes*. *(ADR pending, tier 3.)*
