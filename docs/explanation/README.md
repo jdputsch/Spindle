@@ -1,9 +1,7 @@
 # Explanation
 
 Understanding-oriented documentation: the why behind the app's behavior.
-*Content lands as the upstream user guide is split into the Diátaxis
-quadrants.* Planned:
 
-- How a rip works (two phases, why the disc ejects early)
-- Libraries and routing (Plex/Jellyfin/Emby naming, why it matters)
-- Why Blu-ray needs MakeMKV
+- [How a rip works](how-a-rip-works.md) — two phases, why the disc ejects early, why encodes are serial.
+- [Libraries and routing](libraries-and-routing.md) — why rips file themselves, and why nothing waits for you.
+- [Why Blu-ray needs MakeMKV](why-blu-ray-needs-makemkv.md) — CSS vs AACS, and who holds the keys.

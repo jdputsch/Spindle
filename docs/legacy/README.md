@@ -68,4 +68,4 @@ current, start at [the docs home](../README.md).
 
 | File | Where its content went |
 |---|---|
-| `WIKI_USER_GUIDE.md` | Upstream v2.1 user guide — being split across the [Diátaxis quadrants](../README.md) |
+| `WIKI_USER_GUIDE.md` | Upstream v2.1 user guide — split across the [Diátaxis quadrants](../README.md) in January 2027; preserved here as the pre-fork snapshot |

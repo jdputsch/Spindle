@@ -1,6 +1,6 @@
 # Settings Guide for Spindle
 
-This guide covers every setting in Spindle v2.1. Settings are saved as soon as
+This guide covers every setting in Spindle. Settings are saved as soon as
 you click **OK** and are stored in macOS user defaults.
 
 Open the Settings window with **Settings…** in the main window. It has three tabs:
@@ -14,18 +14,9 @@ of them.
 
 ## Main window
 
-These options are on the main window itself, not in Settings.
-
-| Option | Default | What it does |
-|--------|---------|--------------|
-| **Output** (Browse) | Your Plex movie library if one is found | Where rips are written before routing |
-| **Auto-rip inserted discs** | On | Start ripping as soon as a disc is detected |
-| **Auto-eject after ripping** | On | Eject when the disc read finishes; encoding continues in the background |
-| **Skip discs already ripped** | On | Skip and eject a disc already ripped with the current settings. Hold **⌥ Option** while inserting to rip it anyway |
-| **Keep this Mac awake and unlocked while Spindle is open** | Off | macOS won't mount or eject discs while the Mac is locked. With this on, the display stays on and the Mac never locks by itself, so you can keep inserting discs without unlocking. Anyone at the Mac can use it meanwhile; locking it yourself still locks it |
-
-A disc is ripped again, even with skipping on, if you deleted the folder its rip was
-recorded in. A folder on a drive or NAS that isn't connected still counts as ripped.
+The main window's own controls — auto-rip, auto-eject, skip-already-ripped,
+keep-awake, the Discs list — are described in the
+[Main window reference](main-window.md).
 
 ## Output & Routing tab
 

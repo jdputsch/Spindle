@@ -11,10 +11,10 @@ developer documentation follows [arc42](arc42/README.md).
 | [reference/](reference/) | Information-oriented, look it up | You need to know what a setting or window does |
 | [explanation/](explanation/) | Understanding-oriented, the why | You want to know how the app thinks (why a disc ejects early, how routing decides) |
 
-> **In migration.** The pre-fork project's guides are being split into these
-> quadrants; `how-to/` and `explanation/` fill in as content lands. The
-> upstream v2.1 user guide is preserved in [legacy/](legacy/) until each of
-> its sections has a new home.
+> **Note.** The quadrants were populated by splitting the upstream v2.1 user
+> guide (whose pre-fork snapshot is preserved in [legacy/](legacy/)). Expect
+> the interface-related pages to diverge from upstream as the fork's GUI work
+> lands.
 
 Also under `docs/`:
 

@@ -92,6 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 📚 Documentation
 - **Documentation reorganized**: user-facing docs follow [Diátaxis](https://diataxis.fr/) under `docs/` (tutorials, how-to, reference, explanation); architecture docs follow arc42 under `docs/arc42/`, with decision records in `docs/arc42/adr/`; 30 historical upstream documents are archived in `docs/legacy/`. The repository root now holds the README, this changelog and the agent guides. `INSTALLATION.md` became `docs/tutorials/install-spindle.md`, the settings guide `docs/reference/settings.md`, the roadmap `docs/roadmap.md`; the old `WIKI_USER_GUIDE.md` is being split across the new quadrants.
+- **User guide split into Diátaxis quadrants**: the v2.1 user guide's content now lives as `docs/tutorials/rip-your-first-disc.md`, four how-to guides (Blu-ray/MakeMKV, import media, re-rip, troubleshooting), seven reference pages (supported discs, main window, DVDs, TV series, music CDs, photo and data discs, output naming, scripts) and three explanations (how a rip works, libraries and routing, why Blu-ray needs MakeMKV). The main-window options moved from the Settings Guide to the Main window reference, and the README's usage sections now point into the quadrants.
 
 ## [2.1.0] - 2026-11-07
 
