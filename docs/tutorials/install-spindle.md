@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="assets/icon-simple.svg" alt="Spindle" width="96" height="96">
+  <img src="../../assets/icon-simple.svg" alt="Spindle" width="96" height="96">
   <h1>📦 Spindle Installation Guide</h1>
   <p><em>Step-by-step installation instructions for macOS</em></p>
 </div>
 
 ## 🚀 Install
 
-1. **Download the latest DMG** from [GitHub Releases](https://github.com/gmoyle/Spindle/releases/latest).
+1. **Download the latest DMG** from [GitHub Releases](https://github.com/jdputsch/Spindle/releases/latest).
 2. **Open the DMG** and drag Spindle to Applications.
 3. **Launch Spindle.** Releases are signed with a Developer ID and notarized by
    Apple, so the app opens normally; no right-click or security override is needed.
@@ -100,10 +100,6 @@ ripper), then reinsert the disc.
 
 ## 🆘 Need Help?
 
-Check the [Issues](https://github.com/gmoyle/Spindle/issues) for similar
+Check the [Issues](https://github.com/jdputsch/Spindle/issues) for similar
 problems, or open a new one with your macOS version, the disc, and the log panel's
 output.
-
----
-
-*This app is an AI development experiment; see [WARP_AI_EXPERIMENT.md](WARP_AI_EXPERIMENT.md) for the story.*

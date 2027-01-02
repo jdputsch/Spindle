@@ -208,8 +208,8 @@ If you encounter issues:
 ## 📞 Support
 
 - **GitHub Issues**: https://github.com/gmoyle/AutoRip2MKV-Mac/issues
-- **Documentation**: See README.md and WIKI_USER_GUIDE.md
-- **Roadmap**: See ROADMAP.md for planned features
+- **Documentation**: See README.md and docs/README.md
+- **Roadmap**: See docs/roadmap.md for planned features
 
 ---
 

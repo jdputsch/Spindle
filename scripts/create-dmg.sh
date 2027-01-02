@@ -47,8 +47,8 @@ cp -R "${APP_BUNDLE}" "${TEMP_DIR}/"
 if [ -f "README.md" ]; then
     cp "README.md" "${TEMP_DIR}/"
 fi
-if [ -f "INSTALLATION.md" ]; then
-    cp "INSTALLATION.md" "${TEMP_DIR}/"
+if [ -f "docs/tutorials/install-spindle.md" ]; then
+    cp "docs/tutorials/install-spindle.md" "${TEMP_DIR}/"
 fi
 
 # Create Applications symlink for easy installation

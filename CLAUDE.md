@@ -3,18 +3,20 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Spindle: a native macOS (13+) disc-to-library importer (DVD / Blu-ray / HD DVD movies and TV
-seasons, music CDs, photo, home-video and data discs; other sources are planned in `ROADMAP.md`), written in Swift with programmatic AppKit
-(no SwiftUI, no storyboards). Built with SwiftPM. `AGENTS.md` is an older version of this file;
-where they differ, this file is current.
+seasons, music CDs, photo, home-video and data discs; other sources are planned in `docs/roadmap.md`), written in Swift with programmatic AppKit
+(no SwiftUI, no storyboards). Built with SwiftPM. `AGENTS.md` is a pointer to this
+file. Documentation lives under `docs/` (Diátaxis for users, arc42 for
+architecture, `legacy/` for upstream history); this file stays the operational
+guide for agents.
 
 ## Commands
 
 ```bash
 swift build                      # debug
 swift build -c release
-swift test                       # all tests (some show UI dialogs; see Testing)
-swift test --filter UHDDetectionTests                  # one suite
-swift test --filter UHDDetectionTests/testSomeCase     # one test
+./bin/test                       # all tests — Xcode toolchain, see Testing
+./bin/test --filter UHDDetectionTests                  # one suite
+./bin/test --filter UHDDetectionTests/testSomeCase     # one test
 swiftlint lint
 ./deploy.sh                      # release build → ~/Applications/Spindle.app, codesign, launch
 ```
@@ -201,6 +203,12 @@ swiftlint lint
   stub. The live paths are `ConversionQueue` and `MediaRipper`.
 
 ## Testing
+
+Tests run with **Xcode's toolchain**, not the Command Line Tools: XCTest
+ships with Xcode, and plain `swift test` under CLT fails to find the XCTest
+module. `./bin/test` runs `swift test` with `DEVELOPER_DIR` pointed at Xcode
+(`/Applications/Xcode.app/Contents/Developer`; override with
+`SWIFT_TEST_DEVELOPER_DIR`), leaving `xcode-select` on CLT for builds.
 
 Tests are in `Tests/SpindleTests/`. App code detects XCTest via the
 `XCTestConfigurationFilePath` env var (`TestingUtilities`) to suppress modal dialogs and file

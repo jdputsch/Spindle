@@ -1,28 +1,26 @@
 # Changelog
 
-All notable changes to AutoRip2MKV-Mac will be documented in this file.
+All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+New changes land under **[Unreleased]** in the matching category — Added,
+Changed, Deprecated, Removed, Fixed or Security — and move, unchanged, under a
+version heading when a release is tagged. Entries in released sections are
+history; they are not rewritten (mechanical link fixes excepted). Before the
+fork's first tagged release, decide the versioning scheme recorded in
+[ADR-0002](docs/arc42/adr/0002-fork-versioning-scheme.md).
+
 ## [Unreleased]
 
-### ✨ Renamed to Spindle
-- **AutoRip2MKV is now Spindle**, as it grows from a DVD/Blu-ray ripper into a disc-to-library importer (movies, TV episodes, music CDs, photo, home-video and data discs; folders, USB drives and Apple Photos are planned, see `ROADMAP.md`).
-- The app, its bundle ID (`com.gmoyle.spindle`), data folder (`~/Library/Application Support/Spindle`), cache folder and DMG use the new name.
-- On first launch, settings, rip history, logs and a downloaded ffmpeg are moved over from AutoRip2MKV, so already-ripped discs are still recognized. macOS asks for disc access again, because the bundle ID changed.
-- Pre/post-processing scripts get `SPINDLE_*` environment variables instead of `AUTORIP_*`.
-
-### 📷 Photo, home-video and data discs
+### Added
 - **Photo discs** (a burned camera card, Kodak Picture CD, a CD or DVD of photos): every photo and camera clip is copied off the disc and checked against the original. Each is then filed by the date it was taken, in the layout the Photos folder already uses: a library of decade folders gets `2000-2009/2004/July/2004-07-Wed-153210.jpg` (the oldest years in a folder like `~ To 1979`); otherwise `Photos/2004/2004-07-14/IMG_0001.JPG`. Photos with no date go in `Photos/Undated/`.
 - **Duplicates are skipped**: Spindle remembers every photo it has imported by its content, so the same photo on another disc, twice on one disc, or already anywhere in the Photos folder (under any name; each photo is compared with the library's files of the same size) isn't imported again. The disc is never changed.
 - **The first photo disc asks where photos go**: the Photos folder, Apple Photos, or both. You can change this in Settings → Output & Routing (**Photo Discs Go To**). Apple Photos asks for permission the first time; if it isn't allowed, the photos go to the Photos folder instead.
 - **Home videos**: a video DVD on recordable media (DVD±R, DVD±RW, DVD-RAM), from a camcorder or DVD recorder, is ripped into Home Videos. It's named by date, e.g. `Home Videos/2004-07-14 Birthday Party/2004-07-14 Birthday Party.mkv`, with every recording on the disc numbered, and isn't looked up or routed as a movie.
 - **Other data discs** are copied as they are into `Imported Discs/<disc name>/`, each file checked. Files that can't be read are listed in `Unreadable files.txt`. Inserting the same disc again updates its folder; a different disc with the same name gets ` (2)`.
 - Photo and data discs are told apart by their contents, so two discs both labelled `CDROM` aren't mistaken for each other.
-- Finished encodes moved to another volume (a NAS) now land under a hidden name and are renamed into place, so a media server never sees half a file.
-
-### 📂 Import Media
 - **Import Media…** (under Settings in the main window) imports a drive or folder as if each thing in it were a disc. Pick a drive, folders or disc images, and Spindle lists what it found and asks before importing:
   - copied DVDs, Blu-rays and HD DVDs (a folder holding `VIDEO_TS`, `BDMV` or `HVDVD_TS`) and disc images (`.iso`, `.img`) are ripped like the disc: looked up, named, and filed in Movies or TV Shows;
   - folders of photos are filed by date like a photo disc, skipping photos already in the library;
@@ -30,46 +28,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One import is read at a time. Each shows as a line at the top of the window with its own Cancel, and anything imported before is skipped.
 - Disc images are mounted read-only and out of sight, and unmounted when read. Copied DVD folders are read with MakeMKV, so it must be installed.
 - MakeMKV opens the optical drives whenever it runs, even to read files, so an import that uses it waits while a disc is being ripped, and a disc inserted during it waits for it.
-
-### 📺 TV series
 - **TV season discs are ripped episode by episode and named**: Spindle recognizes a season disc from its title lengths, rips every episode (a DVD used to rip only the longest title, and a Blu-ray skipped anything under an hour), skips the "play all" title, and keeps extras only with bonus features on.
 - The series and season come from the disc label (`THE_OFFICE_S2_D3`, `FIREFLY_D1`) and a TMDB or OMDb lookup. Episodes are filed as `TV Shows/Show (Year)/Season 01/Show (Year) - S01E05 - Title.mkv`, extras in the show's `Featurettes` folder.
 - **Disc 2 continues where disc 1 stopped**: Spindle remembers each show's series and which episodes each disc held.
 - When it isn't sure (the show isn't found, disc 2 arrives before disc 1, the label doesn't say which season), the rip waits under **Review Rips** with the reason. Choosing **TV Show** there names the episodes with a best guess.
 - **TMDB**: add your own free key in Settings → Output & Routing for episode lists that follow the discs' order, and for movie lookups. Without one, OMDb is used (its episode order is the broadcast order, which differs from the DVDs for some shows).
-
-### 🎵 Music CDs
+- **Unnamed seasons are named from the episodes' durations**: when a disc's label names the series but not the season, its episode durations are matched against the series' TMDB episode runtimes — a contiguous run, in order, names the season and the episodes' absolute numbers, skipping the review stop. Ambiguous matches still wait for review (pre-set to the TV guess). This needs a TMDB key; OMDb lists no episode runtimes.
 - **Insert a music CD and it lands in your Music library**: identified on MusicBrainz by its disc ID, read to local storage (about 40 seconds a track), ejected, then encoded to FLAC in the background, with full tags and the front cover from the Cover Art Archive embedded.
 - Filed as `Music/Artist/Album (Year)/01 - Title.flac`, with `Disc N/` folders for multi-disc sets and `cover.jpg` in the album folder.
 - When MusicBrainz doesn't know the exact pressing, a suggested album is used only if every track length matches; otherwise the CD rips as `Unknown Artist/Unknown Album (…)`.
 - Video settings don't affect CDs, so changing them doesn't re-rip your CDs.
-- **Start Ripping** works for Blu-rays and CDs. It used to accept only discs with a `VIDEO_TS` folder.
-
-### 🧱 Groundwork for new disc kinds
-- **Disc detection by contents**: one classifier decides what a disc is: DVD, Blu-ray (and UHD), HD DVD, audio CD, photo disc or data disc. Photo and data discs count only on optical media, so a USB stick or camera card is never imported. Every recognized kind is imported (see above).
 - **Library folders per kind**: Settings → Output & Routing has Music, Photos, Home Videos and Imported Discs folders. Unless you change them, they sit next to your Movies folder (e.g. `/Volumes/Media/Music`). Photos stays unset, so the first photo disc can ask where photos go.
-- **Metadata providers**: movie lookup (OMDb) sits behind a provider interface that TMDB and MusicBrainz will plug into.
-
-### 🔓 Ripping discs one after another
 - **Keep this Mac awake and unlocked while Spindle is open**: a new main-window option (off by default). macOS won't mount or eject discs while the Mac is locked, so with this on the display stays on and the Mac doesn't lock by itself, and you can keep inserting discs without unlocking. Locking it yourself still locks it.
-
-### 🗂 Main window
 - **Discs list**: the main window lists every disc in a drive and every rip, with the disc's label, the name it's ripped as, its status and progress. Each rip that's queued, reading or encoding has its own **Cancel** button, so with two drives you stop just the disc you mean.
-- **A line per disc at the top**: the top of the window lists each disc in a drive on its own line ("Better Off Dead (DVD) - Reading disc… 40%") instead of "2 discs", with a **Cancel** right beside the line while that disc rips. Start Ripping no longer turns into Cancel Rip.
 - **The Discs list keeps earlier rips**: after a restart or an update, every rip from before is still listed (newest first, below this session's), with its current name and when it finished. Earlier rips can be named, shown in Finder, or removed from the list; removing one doesn't make the disc rip again.
 - **Name a rip from the Discs list**: double-click a rip (or right-click ▸ **Which Film Is This…**) to name it while it's reading or encoding, or after it's finished. The list shows the picked name at once.
 - **Films on more than one disc**: "Which film is this?" asks **This disc is:** the film, Disc 1–4 of it, or a bonus disc. Discs of one film file into one folder as `Title (Year) - part1.mkv`, `- part2.mkv` (played by Plex as one film); a bonus disc's videos go into the film's `Featurettes` folder as extras. Fixes a bonus disc or second disc filed beside the film as "Version 2".
-- **Rips Folder moved to Settings** (Output & Routing): where films and TV seasons are ripped before routing. The main window's Output Directory field is gone; it didn't show where music, photo, data or home-video discs go anyway. Your existing folder is kept.
-
-### 🖼 Local metadata
 - **Film posters**: each film's folder gets `poster.jpg`, fetched from OMDb by its IMDb id, for Plex ("Use local assets" / "Prefer local metadata"), Jellyfin and Kodi. Renaming a rip in "Which film is this?" fetches the new film's poster; a second edition keeps the folder's poster. Written under a hidden name and renamed into place.
 - **Home video tags**: home videos ripped from a recordable or home-made disc carry their title and recording date inside the MKV, so Plex's Personal Media library (with "Prefer local metadata") shows them by name and date.
+- **Two drives read two discs at once**: with a second drive connected, both discs are read at the same time instead of one waiting for the other. Each disc keeps its own title, stages in its own cache folder and ejects when done. While two are reading, the window shows both, and **Cancel Rip** asks which to stop. MakeMKV opens a disc by its device while the other drive is busy, so it never disturbs the other read.
 
-### 🎬 Film titles
+### Changed
+- **AutoRip2MKV is now Spindle**, as it grows from a DVD/Blu-ray ripper into a disc-to-library importer (movies, TV episodes, music CDs, photo, home-video and data discs; folders, USB drives and Apple Photos are planned, see `docs/roadmap.md`).
+- The app, its bundle ID (`com.gmoyle.spindle`), data folder (`~/Library/Application Support/Spindle`), cache folder and DMG use the new name.
+- On first launch, settings, rip history, logs and a downloaded ffmpeg are moved over from AutoRip2MKV, so already-ripped discs are still recognized. macOS asks for disc access again, because the bundle ID changed.
+- Pre/post-processing scripts get `SPINDLE_*` environment variables instead of `AUTORIP_*`.
+- Finished encodes moved to another volume (a NAS) now land under a hidden name and are renamed into place, so a media server never sees half a file.
+- **Disc detection by contents**: one classifier decides what a disc is: DVD, Blu-ray (and UHD), HD DVD, audio CD, photo disc or data disc. Photo and data discs count only on optical media, so a USB stick or camera card is never imported. Every recognized kind is imported (see above).
+- **Metadata providers**: movie lookup (OMDb) sits behind a provider interface that TMDB and MusicBrainz will plug into.
+- **A line per disc at the top**: the top of the window lists each disc in a drive on its own line ("Better Off Dead (DVD) - Reading disc… 40%") instead of "2 discs", with a **Cancel** right beside the line while that disc rips. Start Ripping no longer turns into Cancel Rip.
+- **Rips Folder moved to Settings** (Output & Routing): where films and TV seasons are ripped before routing. The main window's Output Directory field is gone; it didn't show where music, photo, data or home-video discs go anyway. Your existing folder is kept.
+- **Start Ripping works for Blu-rays and CDs**. It used to accept only discs with a `VIDEO_TS` folder.
 - **Labels without apostrophes are found**: `OCEANS_ELEVEN_2001` is also searched as "Ocean's Eleven", and `MATRIX_THE` as "The Matrix". Titles are compared without punctuation.
 - **Titles spelled differently from the label are found**: `SEVEN` is *Se7en* (a digit standing in for letters), and `OCEANS_11` is *Ocean's Eleven* (number words and digits are the same title). `SEVEN` used to be named *Scream 7*, the database's first hit.
 - **The year on a label picks the film**: `OCEANS_ELEVEN_2001` is the 2001 film, not the 1960 original.
-- **Music CDs renamed while ripping**: macOS renames a music CD from "Audio CD" to its album a few seconds after it mounts. Spindle took the renamed CD for a second disc and both rips failed (Passenger, *All the Little Lights*). Now the first rip is quietly replaced by one under the new name, and each CD rip stages in its own folder.
 - **Home videos on pressed discs**: a DVD that reports as pressed but has no copy protection and no region lock, and whose label names no film (`5THGRADE2016`, a school video from a duplication service), is imported as a home video. The "Which film is this?" window has an **It's a Home Video** button (re-rips the disc with every recording while it's still being read, else moves the finished rip into Home Videos), and Review Rips has **Home Video** under "Route as". `disc_info.json` now records when the disc was made, so a home video filed later keeps its date.
 - **Fewer misnamed films**: packaging words (`16X9`, `LB`, `WIDE`, `NA`, `N_AMERICA`) are left out of the search; sequel numbers are kept and tried as Roman numerals (`AMERICAN_PIE2`, `MI3`); a label cut short is also searched without its last word; and a missing leading "The" no longer stops an exact match (`LONG_KISS_GOODNIGHT`). The lookup now keeps trying until a search finds the exact title, rather than taking the first search that finds anything (`MI3` found a Spanish film). Studio names (`SONY`) and `UNDEFINED` count as not naming the film.
 - **Labels that find nothing ask for a name**: such a disc used to be filed quietly under its raw label (`FIGHTCLB`). Now the "Which film is this?" window opens with the label in its search box.
@@ -78,10 +70,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Search or type the name**: the window has a search box for films that weren't offered, and **Use Typed Name** for anything the databases don't know.
 - **Generic labels** (`DVD_VIDEO`, `VIDEO_TS`…) aren't looked up any more, since that only found unrelated titles (a lighting tutorial for *Something's Gotta Give*). Such a disc rips as `Untitled Disc <date time>` and the window asks for its name.
 - **Editions of a film share its folder**: a director's cut, extended edition or other cut of a film already in your library files next to it, named the way Plex groups editions: `Army of Darkness (1993) {edition-Director's Cut}.mkv`. The edition comes from the disc label (`…_DIRECTORS_CUT`, `…_DC`, `…_EXTENDED_EDITION`, `…_THEATRICAL`…), and is left out of the title search. An already-filed rip whose label named its edition is tagged too. A disc whose label doesn't say becomes `Version 2`. Re-ripping one edition replaces only that edition. Previously the second disc got an `Army of Darkness (1993) (2)` folder.
-- **Two drives read two discs at once**: with a second drive connected, both discs are read at the same time instead of one waiting for the other. Each disc keeps its own title, stages in its own cache folder and ejects when done. While two are reading, the window shows both, and **Cancel Rip** asks which to stop. MakeMKV opens a disc by its device while the other drive is busy, so it never disturbs the other read.
 - **Plex matches the film Spindle found**: film folders and files carry the film's IMDb id (or TMDB id, with a TMDB key): `Army of Darkness (1993) {imdb-tt0106308}`. Plex uses an id in the name instead of searching by title, so it can't pick a different film of the same name. An older folder of the same film without the id gets it when the next disc of that film arrives. Each film also gets a `.nfo` naming it and its id, for Kodi, Jellyfin and Emby.
+- **Documentation reorganized**: user-facing docs follow [Diátaxis](https://diataxis.fr/) under `docs/` (tutorials, how-to, reference, explanation); architecture docs follow arc42 under `docs/arc42/`, with decision records in `docs/arc42/adr/`; 30 historical upstream documents are archived in `docs/legacy/`. The repository root now holds the README, this changelog and the agent guides. `INSTALLATION.md` became `docs/tutorials/install-spindle.md`, the settings guide `docs/reference/settings.md`, the roadmap `docs/roadmap.md`; the old `WIKI_USER_GUIDE.md` is being split across the new quadrants.
+- **User guide split into Diátaxis quadrants**: the v2.1 user guide's content now lives as `docs/tutorials/rip-your-first-disc.md`, four how-to guides (Blu-ray/MakeMKV, import media, re-rip, troubleshooting), seven reference pages (supported discs, main window, DVDs, TV series, music CDs, photo and data discs, output naming, scripts) and three explanations (how a rip works, libraries and routing, why Blu-ray needs MakeMKV). The main-window options moved from the Settings Guide to the Main window reference, and the README's usage sections now point into the quadrants.
+- **Contributing guide added**: `CONTRIBUTING.md` covers building and testing, the documentation map, Keep a Changelog discipline, and the tag-driven release procedure that retires the legacy `distribute.sh` manual.
 
-### 🐛 Fixed
+### Fixed
+- **Feature-length TV seasons were misread as movies**: a season like *Columbo* — two ~95-minute episodes plus their "play all" join — was classified as a movie, and its default rip was the join. Episodes up to 110 minutes now sit in the episode band, a "play all" join counts as a TV signal even below the minimum episode count, and filing as TV still requires the label to name a real series, so a movie can't be misfiled.
+- **Typing and pasting into text fields didn't work**: an executable run via `swift run` isn't registered with macOS as a GUI app, so Spindle's windows never activated and keystrokes went to the terminal instead. The app now sets a regular activation policy, builds a menu bar with an Edit menu (Undo/Redo, Cut/Copy/Paste, Select All), and activates when its main window opens.
+- **Music CDs renamed while ripping**: macOS renames a music CD from "Audio CD" to its album a few seconds after it mounts. Spindle took the renamed CD for a second disc and both rips failed (Passenger, *All the Little Lights*). Now the first rip is quietly replaced by one under the new name, and each CD rip stages in its own folder.
 - A disc that finished reading while the Mac was locked stayed in the drive: macOS refused the eject, and Spindle didn't try again. It now ejects as soon as you unlock. **Start Ripping** no longer picks a disc that has already left the drive.
 - HD DVDs were recognized when inserted but the rip didn't detect them, so it failed as "unsupported media type".
 - Running the test suite with a disc in the drive could eject it, or start a real MakeMKV rip of it from the test process, competing with the app's own rip. Tests no longer see real drives or run MakeMKV.
@@ -122,7 +119,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Manual release builds**: running the release workflow by hand now takes a tag.
 
 ### 🧹 Changed
-- The Settings window has three tabs (Output & Routing, Encoding, Advanced). Controls that never affected a rip were removed; see `SETTINGS_AUDIT.md`.
+- The Settings window has three tabs (Output & Routing, Encoding, Advanced). Controls that never affected a rip were removed; see `docs/arc42/11-risks-and-technical-debt/settings-audit.md`.
 
 ## [2.0.1] - 2026-07-24
 
@@ -320,8 +317,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 🧪 **Testing**: Testing and quality improvements
 - 🤖 **AI Development**: AI-related development notes
 
+The legend applies to the released sections below; entries under
+**[Unreleased]** use the Keep a Changelog categories above.
+
 ## Links
-- [GitHub Releases](https://github.com/gmoyle/AutoRip2MKV-Mac/releases)
-- [Installation Guide](INSTALLATION.md)
-- [User Guide](WIKI_USER_GUIDE.md)
-- [Roadmap](ROADMAP.md)
+- [GitHub Releases](https://github.com/jdputsch/Spindle/releases)
+- [Documentation home](docs/README.md)
+- [Installation Guide](docs/tutorials/install-spindle.md)
+- [Roadmap](docs/roadmap.md)

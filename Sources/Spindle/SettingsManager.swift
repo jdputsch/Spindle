@@ -522,7 +522,7 @@ class SettingsManager {
     private func setFileStorageDefaults() {
         // Directory-structure settings consumed by OutputOrganizer. (Bonus-content
         // and file-naming defaults were removed with their never-consumed controls;
-        // see SETTINGS_AUDIT.md.)
+        // see docs/arc42/11-risks-and-technical-debt/settings-audit.md.)
         setDefaultIfNeeded("outputStructureType", value: 1) // By Media Type
         setDefaultIfNeeded("movieDirectoryFormat", value: "Movies/{title} ({year})")
         setDefaultIfNeeded("tvShowDirectoryFormat", value: "TV Shows/{series}")
@@ -545,7 +545,7 @@ class SettingsManager {
     // These feed [[OutputOrganizer]], the choke point all three rippers use to
     // decide a rip's output folder. Read/write so the Settings UI and tests set
     // them through the same API. (Getters that only fed the removed, never-consumed
-    // Organization/Naming controls were deleted — see SETTINGS_AUDIT.md.)
+    // Organization/Naming controls were deleted — see docs/arc42/11-risks-and-technical-debt/settings-audit.md.)
 
     /// 0 Flat · 1 By Media Type (default) · 2 By Year · 3 By Genre · 4 Custom.
     var outputStructureType: Int {

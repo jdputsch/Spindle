@@ -4,18 +4,18 @@
   <p><em>Insert a disc. It lands in your media library.</em></p>
   <p><sub>v2.1.0 - Faster, correct DVD rips (including multi-version discs) and in-app MakeMKV updates</sub></p>
   
-  [![Latest Release](https://img.shields.io/github/v/release/gmoyle/Spindle?sort=semver)](https://github.com/gmoyle/Spindle/releases/latest)
-  [![Platform](https://img.shields.io/badge/platform-macOS%20(Apple%20Silicon)-blue)](https://github.com/gmoyle/Spindle/releases/latest)
+  [![Latest Release](https://img.shields.io/github/v/release/jdputsch/Spindle?sort=semver)](https://github.com/jdputsch/Spindle/releases/latest)
+  [![Platform](https://img.shields.io/badge/platform-macOS%20(Apple%20Silicon)-blue)](https://github.com/jdputsch/Spindle/releases/latest)
 </div>
 
-> 🤖 **AI Development Experiment**: This entire application was built using AI assistance (Warp 2.0 + Claude Code) by someone with zero Swift experience and an Art Degree. [Read the full experiment documentation](./WARP_AI_EXPERIMENT.md) 🎨→👨‍💻
+> 🍴 **Fork**: jdputsch's fork of [gmoyle/Spindle](https://github.com/gmoyle/Spindle), which was built entirely by AI (Warp 2.0 + Claude Code) by a developer with an art degree — [that story is preserved in the legacy docs](docs/legacy/WARP_AI_EXPERIMENT.md).
 
 Spindle (formerly **AutoRip2MKV**) is a native macOS app that imports discs into
 your media library automatically. It rips DVDs and Blu-rays to MKV and files them
 into Movies and TV Shows folders with each TV episode named, and rips music CDs to
 tagged FLAC in your Music folder. Photo discs are filed by date (or added to Apple
 Photos), home-made DVDs go to Home Videos, and other data discs are copied as they are.
-Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](ROADMAP.md)). **DVDs rip with no setup** using open-source libdvdcss; **Blu-ray** decryption is handled by [MakeMKV](https://www.makemkv.com/) (see [Blu-ray support](#blu-ray-support-requires-makemkv)).
+Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](docs/roadmap.md)). **DVDs rip with no setup** using open-source libdvdcss; **Blu-ray** decryption is handled by [MakeMKV](https://www.makemkv.com/) (see [Rip a Blu-ray with MakeMKV](docs/how-to/blu-ray-with-makemkv.md)).
 
 ## Features
 
@@ -52,15 +52,15 @@ Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](R
 
 **✨ Just download and run - no building required!**
 
-1. **Download the latest release** from [GitHub Releases](https://github.com/gmoyle/Spindle/releases)
+1. **Download the latest release** from [GitHub Releases](https://github.com/jdputsch/Spindle/releases)
 2. **Open the DMG file** and drag Spindle to Applications
 3. **Launch it.** The app is signed and notarized by Apple, so it opens normally.
 4. **FFmpeg**: on first launch the app downloads FFmpeg if it isn't already installed.
    For hardware-accelerated encoding on Apple Silicon, install a native build with
    `brew install ffmpeg`; the app finds it automatically.
-5. **Start ripping!** DVDs need nothing else. For Blu-ray, see [Blu-ray support](#blu-ray-support-requires-makemkv).
+5. **Start ripping!** DVDs need nothing else. For Blu-ray, see [Rip a Blu-ray with MakeMKV](docs/how-to/blu-ray-with-makemkv.md).
 
-> 📋 **Need help with installation?** See the detailed [Installation Guide](INSTALLATION.md) for step-by-step instructions to handle macOS security restrictions.
+> 📋 **Need help with installation?** See the detailed [Installation Guide](docs/tutorials/install-spindle.md) for step-by-step instructions to handle macOS security restrictions.
 
 ### 🛠️ **Alternative: Build from Source** (For Developers)
 
@@ -68,112 +68,53 @@ Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](R
 
 **Requirements:**
 - macOS 13.0 or later
-- Swift 5.8+ and Xcode Command Line Tools
+- Swift 5.8+ (Command Line Tools are enough to build; running the tests needs full Xcode)
 - Homebrew `libdvdcss` and `libaacs`: `brew install libdvdcss libaacs`
 
 **Steps:**
 ```bash
-git clone https://github.com/gmoyle/Spindle.git
+git clone https://github.com/jdputsch/Spindle.git
 cd Spindle
 swift build && swift run
 ```
 
 `./deploy.sh` builds a release copy into `~/Applications` and launches it.
 
-## Usage
+## Using Spindle
 
-### First-Run Setup
+With the default settings, ripping is hands-free: launch Spindle, insert a
+disc, and it is identified, read at full drive speed, and **ejected within
+minutes** — encoding continues in the background while you insert the next
+disc. On first launch the app finds or downloads FFmpeg and offers
+VideoToolbox hardware acceleration if your Mac supports it.
 
-When you launch Spindle for the first time, the application will:
+Finished rips are named with Plex-style `Movie (Year)` naming, classified as
+a movie or a TV season, and filed into your Movies or TV Shows folder; rips
+the app isn't sure about wait under **Review Rips**, and nothing ever blocks
+on your answer. Library folders can be on a NAS — files are copied under a
+hidden name and renamed when complete, so a media server never sees a partial
+file. Discs you've already ripped are skipped (hold **⌥ Option** while
+inserting, or click **Start Ripping**, to force a re-rip).
 
-1. **Find FFmpeg** - Use an installed FFmpeg (Homebrew's is preferred), or download one
-2. **Hardware Detection** - Test if your Mac supports VideoToolbox hardware acceleration
-3. **Acceleration Dialog** - If supported, offer to enable hardware acceleration for faster processing
-4. **Save Preferences** - Your choice is remembered for future sessions
+The workflow is walked through in
+[Rip your first disc](docs/tutorials/rip-your-first-disc.md), and the guides
+cover everything else:
 
-### Normal Operation
+- **How-to**: [Rip a Blu-ray with MakeMKV](docs/how-to/blu-ray-with-makemkv.md) ·
+  [Import folders and images](docs/how-to/import-folders-and-images.md) ·
+  [Re-rip a disc](docs/how-to/re-rip-a-disc.md) ·
+  [Troubleshoot a rip](docs/how-to/troubleshoot-rips.md)
+- **Reference**: [Supported discs](docs/reference/supported-discs.md) ·
+  [Main window](docs/reference/main-window.md) ·
+  [Settings](docs/reference/settings.md) ·
+  [Output naming](docs/reference/output-naming.md)
+- **Explanation**: [How a rip works](docs/explanation/how-a-rip-works.md) ·
+  [Libraries and routing](docs/explanation/libraries-and-routing.md) ·
+  [Why Blu-ray needs MakeMKV](docs/explanation/why-blu-ray-needs-makemkv.md)
 
-With the default settings, ripping is hands-free — insert a disc and walk away:
-
-1. **Launch Spindle** from Applications (leave it running).
-2. **Insert a DVD/Blu-ray.** The app detects it, identifies the movie, and starts ripping automatically.
-3. **The disc ejects** when the read finishes; encoding continues in the background.
-4. **Insert the next disc.** Repeat for as many as you like.
-
-The main window shows the queue and live progress (disc-read size, then encode
-percentage). The app handles everything automatically:
-- ✅ FFmpeg found or downloaded automatically
-- ✅ Drive detection, disc identification (TMDB or OMDb), and CSS/AACS decryption
-- ✅ Auto-deinterlace of interlaced (NTSC) sources
-- ✅ All audio and subtitle tracks captured, with language labels
-- ✅ Conversion to MKV, with Plex-style `Movie (Year)` naming
-- ✅ Automatic Movies / TV Shows routing into separate Plex library folders
-- ✅ Auto-eject when the read completes; already-ripped discs are skipped
-  (a disc whose rip folder you deleted is ripped again)
-- ✅ Optional hardware acceleration (VideoToolbox)
-- ✅ Cancel a rip in progress from the main window
-
-**Overrides**: a disc already ripped with the current settings is skipped and
-ejected. Change any rip setting, hold **⌥ Option** while inserting, or click
-**Start Ripping** to force a re-rip. Auto-rip, auto-eject, and skip-already-ripped
-each have a checkbox in the main window. Films and TV seasons are ripped into the
-**Rips Folder** (Settings → Output & Routing; it defaults to your Plex movie library
-if one is found), then routed. The main window lists every disc in a drive and every
-rip, each with its own **Cancel** button.
-
-Rip settings live in **Settings…** (Output & Routing, Encoding, Advanced). See the
-[Settings Guide](DETAILED_SETTINGS_GUIDE.md) for each option.
-
-### Plex
-
-Rips are named `Movie (Year)/Movie (Year).mkv`. With content routing on
-(Settings → Output & Routing), each finished rip is classified as a movie or a TV
-season and moved into your Movies or TV Shows folder; rips the app isn't sure about
-wait under **Review Rips**. The library folders can be on a NAS: files are copied
-under a hidden name and renamed when complete, so Plex never sees a partial file.
-Ripping the same disc again replaces its files in place rather than creating a
-second folder.
-
-Encoding always happens in a local cache folder; only finished files are moved to
-your output and library folders, so an iCloud- or network-synced folder never
-holds a half-written file.
-
-### Blu-ray support (requires MakeMKV)
-
-**DVDs rip with no setup.** Blu-ray discs use AACS/BD+ copy protection that
-Spindle cannot legitimately decrypt on its own, so Blu-ray ripping is handled
-by [MakeMKV](https://www.makemkv.com/) (free during its beta), which manages
-decryption with its own keys. Spindle ships no decryption keys.
-
-- On **first launch**, the app offers to help you install MakeMKV. You can also
-  install it any time from [makemkv.com/download](https://www.makemkv.com/download/).
-- MakeMKV's free beta builds expire. When that happens the app tells you, and
-  **Download & Install** fetches the current version from makemkv.com and replaces
-  the old one (or you can enter a registration key).
-- Once MakeMKV is installed, Spindle **detects and uses it automatically** —
-  insert a Blu-ray and it rips just like a DVD, with the same Plex-style naming
-  and output location.
-- The **"Use MakeMKV for Blu-ray"** setting (Detailed Settings, on by default)
-  controls this. Advanced users can instead supply a libaacs key database at
-  `~/.config/aacs/KEYDB.cfg` to use the built-in libaacs path.
-- DVDs use the built-in reader by default. **Also use MakeMKV for DVDs** switches
-  them to MakeMKV too; it's slower, because MakeMKV scans the whole disc first.
-
-> **Note:** MakeMKV's Homebrew cask is deprecated (it fails macOS Gatekeeper).
-> Install from makemkv.com, or let the app do it.
-
-### DVD Structure
-
-The application expects a mounted DVD with the standard VIDEO_TS structure:
-```
-/Volumes/YOUR_DVD/
-└── VIDEO_TS/
-    ├── VIDEO_TS.IFO
-    ├── VTS_01_0.IFO
-    ├── VTS_01_1.VOB
-    ├── VTS_01_2.VOB
-    └── ...
-```
+> **Blu-ray requires [MakeMKV](https://www.makemkv.com/)** — free during its
+> beta; the app helps you install it and can replace an expired build. DVDs
+> need nothing else.
 
 ## Development
 
@@ -206,22 +147,26 @@ Tests are in `Tests/SpindleTests/`.
 **Note:** Most users should download the pre-built release instead of building from source.
 
 ```bash
-swift build && swift test   # build and run the tests
+swift build                 # build
+./bin/test                  # run the tests (Xcode's toolchain; CLT alone lacks XCTest)
 ./deploy.sh                 # release build to ~/Applications, signed, launched
 ```
 
 ## 📚 Documentation
 
-- **[Installation Guide](INSTALLATION.md)** - Detailed setup instructions for macOS
-- **[User Guide](WIKI_USER_GUIDE.md)** - How to use the app
-- **[Settings Guide](DETAILED_SETTINGS_GUIDE.md)** - Every setting explained
-- **[Decryption Libraries](DECRYPTION_LIBRARIES.md)** - Integration details for libdvdcss and libaacs
+- **[Documentation home](docs/README.md)** - All user guides, organized by need (tutorials, how-to, reference, explanation)
+- **[Rip your first disc](docs/tutorials/rip-your-first-disc.md)** - The five-minute walkthrough
+- **[Installation Guide](docs/tutorials/install-spindle.md)** - Step-by-step setup instructions for macOS
+- **[Settings Guide](docs/reference/settings.md)** - Every setting explained
+- **[Architecture](docs/arc42/README.md)** - arc42 architecture documentation and decision records
 - **[Changelog](CHANGELOG.md)** - Release history and version changes
-- **[Roadmap](ROADMAP.md)** - Project timeline and planned features
+- **[Roadmap](docs/roadmap.md)** - Project timeline and planned features
+
+Historical documents from the upstream project are archived in [docs/legacy/](docs/legacy/).
 
 ## 🗺️ Roadmap
 
-See our comprehensive [**Roadmap**](ROADMAP.md) for planned features, enhancements, and long-term project goals including:
+See our comprehensive [**Roadmap**](docs/roadmap.md) for planned features, enhancements, and long-term project goals including:
 
 - **Enhanced 4K Support**: Ultra HD Blu-ray detection and processing
 - **Hands-free automation**: auto-rip on insert, auto-eject, skip already-ripped discs
@@ -231,11 +176,9 @@ See our comprehensive [**Roadmap**](ROADMAP.md) for planned features, enhancemen
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for building and testing, the
+documentation map, changelog rules and the tag-driven release process. Issues
+go to [jdputsch/Spindle](https://github.com/jdputsch/Spindle/issues).
 
 ## License
 
@@ -243,63 +186,18 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## Technical Details
 
-### CSS/AACS Decryption
+Spindle parses DVD IFO structures natively — including seamless branching,
+followed VOBU by VOBU the way a DVD player does — decrypts CSS in-process via
+libdvdcss, delegates Blu-ray AACS/BD+ to MakeMKV, and encodes with FFmpeg
+(multiple codecs, optional VideoToolbox hardware acceleration).
 
-This application uses open-source decryption libraries (libdvdcss and libaacs) from VideoLAN for production-ready DVD and Blu-ray decryption:
-
-**DVD Decryption (libdvdcss)**:
-- CSS authentication and key management
-- Automatic title key retrieval
-- Sector-by-sector decryption during read operations
-- Battle-tested implementation from VLC Media Player
-
-**Blu-ray Decryption (libaacs)**:
-- AACS authentication and processing
-- 6144-byte unit decryption
-- KEYDB.cfg integration for key management
-- Production-ready Blu-ray support
-
-### DVD Structure Analysis
-
-The application parses the DVD structure natively:
-
-- VMGI (Video Manager Information) parsing
-- VTS (Video Title Set) analysis
-- Program Chain (PGC) information extraction
-- Chapter and cell information parsing
-- Duration and metadata extraction
-- Seamless branching: interleaved cells are followed VOBU by VOBU through each
-  nav pack's next-VOBU pointer, the way a DVD player does
-
-### Video Conversion
-
-After decryption, the application uses bundled FFmpeg for video conversion:
-
-- FFmpeg is found on the system (Homebrew preferred) or downloaded on first launch
-- Support for multiple codecs (H.264, H.265, VP9, AV1), with VideoToolbox for H.264/HEVC
-- Audio codec options (AAC, AC3, DTS, FLAC)
-- Chapter preservation
-- Metadata inclusion
-- Quality settings (CRF-based)
+The full architecture — building blocks, runtime scenarios, deployment view
+and decision records — is documented in arc42 form under
+[docs/arc42/](docs/arc42/README.md).
 
 ## Legal Notice
 
 This software is intended for legitimate backup purposes of DVDs you legally own. Users are responsible for complying with all applicable laws regarding DVD copying and CSS circumvention in their jurisdiction.
-
-## 🚀 Warp 2.0 AI Experiment
-
-This project represents a groundbreaking experiment in AI-powered software development:
-
-- **Developer**: Art degree, zero Swift experience
-- **Code written by human**: 0 lines — 100% AI-generated
-- **Development method**: 100% AI-assisted (Warp 2.0, then Claude Code)
-- **Codebase**: ~24,000 lines of Swift across the app and tests
-- **Latest release**: v2.1.0 - Faster, correct DVD rips and in-app MakeMKV updates (Nov 2026)
-- **Features**: DVD/Blu-ray ripping, libdvdcss/libaacs decryption, hands-free auto-rip, all-track capture, Plex-ready output
-
-**[📖 Read the full experiment documentation](./WARP_AI_EXPERIMENT.md)** to see how AI democratizes software development.
-
-*"From art degree to Swift developer in one conversation"* 🎨→👨‍💻
 
 ## Acknowledgments
 
