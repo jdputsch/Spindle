@@ -68,7 +68,7 @@ Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](d
 
 **Requirements:**
 - macOS 13.0 or later
-- Swift 5.8+ and Xcode Command Line Tools
+- Swift 5.8+ (Command Line Tools are enough to build; running the tests needs full Xcode)
 - Homebrew `libdvdcss` and `libaacs`: `brew install libdvdcss libaacs`
 
 **Steps:**
@@ -147,7 +147,8 @@ Tests are in `Tests/SpindleTests/`.
 **Note:** Most users should download the pre-built release instead of building from source.
 
 ```bash
-swift build && swift test   # build and run the tests
+swift build                 # build
+./bin/test                  # run the tests (Xcode's toolchain; CLT alone lacks XCTest)
 ./deploy.sh                 # release build to ~/Applications, signed, launched
 ```
 

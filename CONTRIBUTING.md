@@ -11,10 +11,13 @@ their own commit, never mixed with content edits.
 repository (humans and agents alike): build commands, known gotchas, and the
 invariants you must not break. Read it first. The essentials:
 
-- SwiftPM only — `swift build`, `swift test`. The `.xcodeproj` is stale;
-  don't use `xcodebuild`.
+- SwiftPM only — `swift build`. The `.xcodeproj` is stale; don't use
+  `xcodebuild`.
 - The build needs Homebrew's libdvdcss and libaacs:
   `brew install libdvdcss libaacs`.
+- Tests need full **Xcode** — XCTest ships with Xcode, not the Command Line
+  Tools. Run them with `./bin/test`, which points `swift test` at Xcode's
+  toolchain (override the Xcode location with `SWIFT_TEST_DEVELOPER_DIR`).
 - Some test suites present UI dialogs; `./run_phase1_tests.sh` runs a
   timeout-protected subset.
 - `./deploy.sh` builds a signed release copy into `~/Applications` (it

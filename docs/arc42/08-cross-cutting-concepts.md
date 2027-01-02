@@ -59,6 +59,12 @@ harness for checking Settings-tab bindings; pure parsers
 (`MakeMKVBackend.parseTitleDurations`, `extractBetaKey`, `DiscIdentity`,
 `ContentTypeClassifier`) are the cheapest things to test with fixtures.
 
+The suite runs with **Xcode's toolchain**, not the Command Line Tools: XCTest
+ships with Xcode, and plain `swift test` under CLT fails to find the XCTest
+module. `./bin/test` runs `swift test` with `DEVELOPER_DIR` pointed at Xcode
+(`/Applications/Xcode.app/Contents/Developer`; override with
+`SWIFT_TEST_DEVELOPER_DIR`), leaving `xcode-select` on CLT for builds.
+
 ### Verified copies and atomic moves
 
 `VerifiedCopy` hashes while reading and re-reads to verify. Files move into

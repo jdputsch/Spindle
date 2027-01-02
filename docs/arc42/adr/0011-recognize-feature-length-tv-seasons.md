@@ -77,6 +77,10 @@ committing machine's toolchain couldn't run XCTest (CommandLineTools 27.3
 ships swift-testing but no XCTest module), so the fixtures were additionally
 validated in a standalone harness — see the `36cce78` commit message.
 
+*Update (2027-01-01): Xcode has since been installed; the suite — including
+`FeatureLengthSeasonTests` (13 tests, passing) — now runs via `./bin/test`,
+which points `swift test` at Xcode's toolchain.*
+
 ## More Information
 
 The user-facing behavior is documented in

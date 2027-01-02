@@ -14,9 +14,9 @@ guide for agents.
 ```bash
 swift build                      # debug
 swift build -c release
-swift test                       # all tests (some show UI dialogs; see Testing)
-swift test --filter UHDDetectionTests                  # one suite
-swift test --filter UHDDetectionTests/testSomeCase     # one test
+./bin/test                       # all tests — Xcode toolchain, see Testing
+./bin/test --filter UHDDetectionTests                  # one suite
+./bin/test --filter UHDDetectionTests/testSomeCase     # one test
 swiftlint lint
 ./deploy.sh                      # release build → ~/Applications/Spindle.app, codesign, launch
 ```
@@ -203,6 +203,12 @@ swiftlint lint
   stub. The live paths are `ConversionQueue` and `MediaRipper`.
 
 ## Testing
+
+Tests run with **Xcode's toolchain**, not the Command Line Tools: XCTest
+ships with Xcode, and plain `swift test` under CLT fails to find the XCTest
+module. `./bin/test` runs `swift test` with `DEVELOPER_DIR` pointed at Xcode
+(`/Applications/Xcode.app/Contents/Developer`; override with
+`SWIFT_TEST_DEVELOPER_DIR`), leaving `xcode-select` on CLT for builds.
 
 Tests are in `Tests/SpindleTests/`. App code detects XCTest via the
 `XCTestConfigurationFilePath` env var (`TestingUtilities`) to suppress modal dialogs and file
