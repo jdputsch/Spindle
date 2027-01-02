@@ -1,4 +1,9 @@
-# Decryption Library Integration
+# Whitebox: Decryption
+
+*(arc42 §5 whitebox — the `DVDDecryptor` / `BluRayDecryptor` building blocks.
+The body below is the historical integration guide, kept as this whitebox's
+source material; it will be restructured as the section is populated. The
+pre-rename app name in the text is historical.)*
 
 AutoRip2MKV-Mac uses open-source decryption libraries to handle CSS (DVD) and AACS (Blu-ray) protection.
 

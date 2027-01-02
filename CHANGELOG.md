@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### ✨ Renamed to Spindle
-- **AutoRip2MKV is now Spindle**, as it grows from a DVD/Blu-ray ripper into a disc-to-library importer (movies, TV episodes, music CDs, photo, home-video and data discs; folders, USB drives and Apple Photos are planned, see `ROADMAP.md`).
+- **AutoRip2MKV is now Spindle**, as it grows from a DVD/Blu-ray ripper into a disc-to-library importer (movies, TV episodes, music CDs, photo, home-video and data discs; folders, USB drives and Apple Photos are planned, see `docs/roadmap.md`).
 - The app, its bundle ID (`com.gmoyle.spindle`), data folder (`~/Library/Application Support/Spindle`), cache folder and DMG use the new name.
 - On first launch, settings, rip history, logs and a downloaded ffmpeg are moved over from AutoRip2MKV, so already-ripped discs are still recognized. macOS asks for disc access again, because the bundle ID changed.
 - Pre/post-processing scripts get `SPINDLE_*` environment variables instead of `AUTORIP_*`.
@@ -90,6 +90,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The log panel showed nothing: its text view had no width, and log lines had no colour, so they were invisible in Dark Mode.
 - The queue lists the newest job first.
 
+### 📚 Documentation
+- **Documentation reorganized**: user-facing docs follow [Diátaxis](https://diataxis.fr/) under `docs/` (tutorials, how-to, reference, explanation); architecture docs follow arc42 under `docs/arc42/`, with decision records in `docs/arc42/adr/`; 30 historical upstream documents are archived in `docs/legacy/`. The repository root now holds the README, this changelog and the agent guides. `INSTALLATION.md` became `docs/tutorials/install-spindle.md`, the settings guide `docs/reference/settings.md`, the roadmap `docs/roadmap.md`; the old `WIKI_USER_GUIDE.md` is being split across the new quadrants.
+
 ## [2.1.0] - 2026-11-07
 
 ### 💿 DVD ripping rebuilt
@@ -122,7 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Manual release builds**: running the release workflow by hand now takes a tag.
 
 ### 🧹 Changed
-- The Settings window has three tabs (Output & Routing, Encoding, Advanced). Controls that never affected a rip were removed; see `SETTINGS_AUDIT.md`.
+- The Settings window has three tabs (Output & Routing, Encoding, Advanced). Controls that never affected a rip were removed; see `docs/arc42/11-risks-and-technical-debt/settings-audit.md`.
 
 ## [2.0.1] - 2026-07-24
 
@@ -321,7 +324,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 🤖 **AI Development**: AI-related development notes
 
 ## Links
-- [GitHub Releases](https://github.com/gmoyle/AutoRip2MKV-Mac/releases)
-- [Installation Guide](INSTALLATION.md)
-- [User Guide](WIKI_USER_GUIDE.md)
-- [Roadmap](ROADMAP.md)
+- [GitHub Releases](https://github.com/jdputsch/Spindle/releases)
+- [Documentation home](docs/README.md)
+- [Installation Guide](docs/tutorials/install-spindle.md)
+- [Roadmap](docs/roadmap.md)

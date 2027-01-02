@@ -195,4 +195,4 @@ else
     echo -e "\n${BLUE}Run this script again after addressing the issues.${NC}"
 fi
 
-echo -e "\n${BLUE}For detailed help, see: DISTRIBUTION_GUIDE.md${NC}"
+echo -e "\n${BLUE}For detailed help, see: docs/arc42/07-deployment-view.md${NC}"

@@ -126,7 +126,7 @@ class DetailedSettingsWindowController: NSWindowController {
         // file-name templates, series/season dirs, auto-rename, etc.) were never
         // consumed by the pipeline. The one part with a real effect — the output
         // directory structure — lives in the File Storage section here, wired
-        // through OutputOrganizer. See SETTINGS_AUDIT.md.
+        // through OutputOrganizer. See docs/arc42/11-risks-and-technical-debt/settings-audit.md.
         addTab(to: tabView, label: "Output & Routing") { stack in
             self.setupOutputDirectorySection(in: stack)
             self.setupFileStorageSection(in: stack)

@@ -3,9 +3,11 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 Spindle: a native macOS (13+) disc-to-library importer (DVD / Blu-ray / HD DVD movies and TV
-seasons, music CDs, photo, home-video and data discs; other sources are planned in `ROADMAP.md`), written in Swift with programmatic AppKit
-(no SwiftUI, no storyboards). Built with SwiftPM. `AGENTS.md` is an older version of this file;
-where they differ, this file is current.
+seasons, music CDs, photo, home-video and data discs; other sources are planned in `docs/roadmap.md`), written in Swift with programmatic AppKit
+(no SwiftUI, no storyboards). Built with SwiftPM. `AGENTS.md` is a pointer to this
+file. Documentation lives under `docs/` (Diátaxis for users, arc42 for
+architecture, `legacy/` for upstream history); this file stays the operational
+guide for agents.
 
 ## Commands
 

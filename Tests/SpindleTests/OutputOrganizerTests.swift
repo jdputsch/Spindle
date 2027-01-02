@@ -4,7 +4,7 @@ import XCTest
 /// Tests for OutputOrganizer — the choke point that turns the user's "Directory
 /// Structure" setting into a rip's output folder. Replaces the old
 /// SettingsUtilitiesTests (SettingsUtilities was never wired into the pipeline and
-/// has been removed; see SETTINGS_AUDIT.md).
+/// has been removed; see docs/arc42/11-risks-and-technical-debt/settings-audit.md).
 ///
 /// These exercise the pure `plannedDirectory` (no filesystem writes). They mutate
 /// SettingsManager.shared (backed by UserDefaults.standard) and restore it, since

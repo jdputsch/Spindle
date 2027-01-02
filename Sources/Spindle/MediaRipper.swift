@@ -7,7 +7,7 @@ class MediaRipper {
     // Media type detection
     /// What a disc holds, decided from its contents by `DiscClassifier`. Video
     /// kinds are ripped by the `MediaRipper+DVD/BluRay/HDDVD` extensions; the other
-    /// kinds get their own extensions as their importers land (see ROADMAP.md).
+    /// kinds get their own extensions as their importers land (see docs/roadmap.md).
     enum MediaType: Equatable {
         case dvd
         case ultraHDDVD

@@ -4,18 +4,18 @@
   <p><em>Insert a disc. It lands in your media library.</em></p>
   <p><sub>v2.1.0 - Faster, correct DVD rips (including multi-version discs) and in-app MakeMKV updates</sub></p>
   
-  [![Latest Release](https://img.shields.io/github/v/release/gmoyle/Spindle?sort=semver)](https://github.com/gmoyle/Spindle/releases/latest)
-  [![Platform](https://img.shields.io/badge/platform-macOS%20(Apple%20Silicon)-blue)](https://github.com/gmoyle/Spindle/releases/latest)
+  [![Latest Release](https://img.shields.io/github/v/release/jdputsch/Spindle?sort=semver)](https://github.com/jdputsch/Spindle/releases/latest)
+  [![Platform](https://img.shields.io/badge/platform-macOS%20(Apple%20Silicon)-blue)](https://github.com/jdputsch/Spindle/releases/latest)
 </div>
 
-> 🤖 **AI Development Experiment**: This entire application was built using AI assistance (Warp 2.0 + Claude Code) by someone with zero Swift experience and an Art Degree. [Read the full experiment documentation](./WARP_AI_EXPERIMENT.md) 🎨→👨‍💻
+> 🍴 **Fork**: jdputsch's fork of [gmoyle/Spindle](https://github.com/gmoyle/Spindle), which was built entirely by AI (Warp 2.0 + Claude Code) by a developer with an art degree — [that story is preserved in the legacy docs](docs/legacy/WARP_AI_EXPERIMENT.md).
 
 Spindle (formerly **AutoRip2MKV**) is a native macOS app that imports discs into
 your media library automatically. It rips DVDs and Blu-rays to MKV and files them
 into Movies and TV Shows folders with each TV episode named, and rips music CDs to
 tagged FLAC in your Music folder. Photo discs are filed by date (or added to Apple
 Photos), home-made DVDs go to Home Videos, and other data discs are copied as they are.
-Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](ROADMAP.md)). **DVDs rip with no setup** using open-source libdvdcss; **Blu-ray** decryption is handled by [MakeMKV](https://www.makemkv.com/) (see [Blu-ray support](#blu-ray-support-requires-makemkv)).
+Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](docs/roadmap.md)). **DVDs rip with no setup** using open-source libdvdcss; **Blu-ray** decryption is handled by [MakeMKV](https://www.makemkv.com/) (see [Blu-ray support](#blu-ray-support-requires-makemkv)).
 
 ## Features
 
@@ -52,7 +52,7 @@ Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](R
 
 **✨ Just download and run - no building required!**
 
-1. **Download the latest release** from [GitHub Releases](https://github.com/gmoyle/Spindle/releases)
+1. **Download the latest release** from [GitHub Releases](https://github.com/jdputsch/Spindle/releases)
 2. **Open the DMG file** and drag Spindle to Applications
 3. **Launch it.** The app is signed and notarized by Apple, so it opens normally.
 4. **FFmpeg**: on first launch the app downloads FFmpeg if it isn't already installed.
@@ -60,7 +60,7 @@ Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](R
    `brew install ffmpeg`; the app finds it automatically.
 5. **Start ripping!** DVDs need nothing else. For Blu-ray, see [Blu-ray support](#blu-ray-support-requires-makemkv).
 
-> 📋 **Need help with installation?** See the detailed [Installation Guide](INSTALLATION.md) for step-by-step instructions to handle macOS security restrictions.
+> 📋 **Need help with installation?** See the detailed [Installation Guide](docs/tutorials/install-spindle.md) for step-by-step instructions to handle macOS security restrictions.
 
 ### 🛠️ **Alternative: Build from Source** (For Developers)
 
@@ -73,7 +73,7 @@ Importing from folders, USB drives and Apple Photos is next (see the [Roadmap](R
 
 **Steps:**
 ```bash
-git clone https://github.com/gmoyle/Spindle.git
+git clone https://github.com/jdputsch/Spindle.git
 cd Spindle
 swift build && swift run
 ```
@@ -122,7 +122,7 @@ if one is found), then routed. The main window lists every disc in a drive and e
 rip, each with its own **Cancel** button.
 
 Rip settings live in **Settings…** (Output & Routing, Encoding, Advanced). See the
-[Settings Guide](DETAILED_SETTINGS_GUIDE.md) for each option.
+[Settings Guide](docs/reference/settings.md) for each option.
 
 ### Plex
 
@@ -212,16 +212,18 @@ swift build && swift test   # build and run the tests
 
 ## 📚 Documentation
 
-- **[Installation Guide](INSTALLATION.md)** - Detailed setup instructions for macOS
-- **[User Guide](WIKI_USER_GUIDE.md)** - How to use the app
-- **[Settings Guide](DETAILED_SETTINGS_GUIDE.md)** - Every setting explained
-- **[Decryption Libraries](DECRYPTION_LIBRARIES.md)** - Integration details for libdvdcss and libaacs
+- **[Documentation home](docs/README.md)** - All guides, organized by need (tutorials, how-to, reference, explanation)
+- **[Installation Guide](docs/tutorials/install-spindle.md)** - Step-by-step setup instructions for macOS
+- **[Settings Guide](docs/reference/settings.md)** - Every setting explained
+- **[Architecture](docs/arc42/README.md)** - arc42 architecture documentation and decision records
 - **[Changelog](CHANGELOG.md)** - Release history and version changes
-- **[Roadmap](ROADMAP.md)** - Project timeline and planned features
+- **[Roadmap](docs/roadmap.md)** - Project timeline and planned features
+
+Historical documents from the upstream project are archived in [docs/legacy/](docs/legacy/).
 
 ## 🗺️ Roadmap
 
-See our comprehensive [**Roadmap**](ROADMAP.md) for planned features, enhancements, and long-term project goals including:
+See our comprehensive [**Roadmap**](docs/roadmap.md) for planned features, enhancements, and long-term project goals including:
 
 - **Enhanced 4K Support**: Ultra HD Blu-ray detection and processing
 - **Hands-free automation**: auto-rip on insert, auto-eject, skip already-ripped discs
@@ -285,21 +287,6 @@ After decryption, the application uses bundled FFmpeg for video conversion:
 ## Legal Notice
 
 This software is intended for legitimate backup purposes of DVDs you legally own. Users are responsible for complying with all applicable laws regarding DVD copying and CSS circumvention in their jurisdiction.
-
-## 🚀 Warp 2.0 AI Experiment
-
-This project represents a groundbreaking experiment in AI-powered software development:
-
-- **Developer**: Art degree, zero Swift experience
-- **Code written by human**: 0 lines — 100% AI-generated
-- **Development method**: 100% AI-assisted (Warp 2.0, then Claude Code)
-- **Codebase**: ~24,000 lines of Swift across the app and tests
-- **Latest release**: v2.1.0 - Faster, correct DVD rips and in-app MakeMKV updates (Nov 2026)
-- **Features**: DVD/Blu-ray ripping, libdvdcss/libaacs decryption, hands-free auto-rip, all-track capture, Plex-ready output
-
-**[📖 Read the full experiment documentation](./WARP_AI_EXPERIMENT.md)** to see how AI democratizes software development.
-
-*"From art degree to Swift developer in one conversation"* 🎨→👨‍💻
 
 ## Acknowledgments
 
