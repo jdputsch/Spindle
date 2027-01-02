@@ -23,5 +23,6 @@ Also under `docs/`:
 - [roadmap.md](roadmap.md) — product roadmap
 - [legacy/](legacy/) — historical documents from the upstream project, kept read-only for context
 
-Contributor workflow (building, testing, releasing) lives in `CLAUDE.md` at the
-repository root; a `CONTRIBUTING.md` is planned.
+Contributor workflow — building, testing, releasing — is in
+[CONTRIBUTING.md](../CONTRIBUTING.md) at the repository root; `CLAUDE.md`
+holds the operational build/test guidance for working in the repo.

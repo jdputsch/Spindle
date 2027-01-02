@@ -175,11 +175,9 @@ See our comprehensive [**Roadmap**](docs/roadmap.md) for planned features, enhan
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for building and testing, the
+documentation map, changelog rules and the tag-driven release process. Issues
+go to [jdputsch/Spindle](https://github.com/jdputsch/Spindle/issues).
 
 ## License
 

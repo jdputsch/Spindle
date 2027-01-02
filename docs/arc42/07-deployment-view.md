@@ -53,5 +53,6 @@ volumes (disc access), desktop/documents/downloads writes, photo library add
 
 The `distribute.sh` script pipeline documented in
 [legacy/DISTRIBUTION_GUIDE.md](../legacy/DISTRIBUTION_GUIDE.md) is retired;
-the maintainer's release-cutting procedure will live in `CONTRIBUTING.md`
-(planned) rather than here — process documentation is not architecture.
+the maintainer's release-cutting procedure lives in
+[`CONTRIBUTING.md`](../../../CONTRIBUTING.md) at the repository root —
+process documentation is not architecture.
